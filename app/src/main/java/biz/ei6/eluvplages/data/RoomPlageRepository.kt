@@ -17,7 +17,7 @@ class RoomPlageRepository(private val dao: PlageDao): PlageRepository {
        dao.upsert(plage)
     }
 
-    override fun init() {
+    override suspend fun init() {
        // rien la base sera vide au début
     }
 

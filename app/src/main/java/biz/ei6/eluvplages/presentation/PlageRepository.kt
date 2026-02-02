@@ -8,6 +8,6 @@ interface PlageRepository {
     val plages : Flow<List<Plage>>
     suspend fun toggleFavorite(id:String)
     suspend fun add(plage : Plage)
-    fun init()
+    suspend fun init()
 }
 
