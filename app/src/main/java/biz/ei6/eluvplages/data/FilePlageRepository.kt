@@ -15,19 +15,16 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 class FilePlageRepository(
     context: Context,
-    private val fileName: String = "plages.txt",
-    private val io: CoroutineDispatcher = Dispatchers.IO
+    private val fileName: String = "plages.txt"
 ) : PlageRepository {
 
     private val file = File(context.filesDir, fileName)
     private val tmpFile = File(context.filesDir, "$fileName.tmp")
 
-    private val loaded = AtomicBoolean(false)
-
     private val _plages = MutableStateFlow<List<Plage>>(emptyList())
     override val plages: StateFlow<List<Plage>> = _plages.asStateFlow()
 
-    override suspend fun toggleFavorite(id: String) {
+    override  fun toggleFavorite(id: String) {
         ensureLoaded()
 
         // maj mémoire
@@ -36,19 +33,17 @@ class FilePlageRepository(
         }
         _plages.value = updated
 
-        // persistance
-        withContext(io) { writeAllAtomic(updated) }
+         writeAllAtomic(updated)
     }
 
-    override suspend fun add(plage: Plage) {
+    override  fun add(plage: Plage) {
         ensureLoaded()
 
         // maj mémoire
         val updated = _plages.value + plage
         _plages.value = updated
 
-        // persistance
-        withContext(io) { writeAllAtomic(updated) }
+         writeAllAtomic(updated)
     }
 
 
@@ -58,18 +53,15 @@ class FilePlageRepository(
     }
     // -------------------- Private --------------------
 
-    private suspend fun ensureLoaded() {
-        if (loaded.get()) return
+    private  fun ensureLoaded() {
 
-        val initial = withContext(io) { readAllOrNull() } ?: Plage.LISTE
+        val initial = readAllOrNull()  ?: Plage.LISTE
         _plages.value = initial
 
-        // Optionnel : si fichier absent, on le crée
-        withContext(io) {
-            if (!file.exists()) writeAllAtomic(initial)
-        }
 
-        loaded.set(true)
+       if (!file.exists()) writeAllAtomic(initial)
+
+
     }
 
     private fun readAllOrNull(): List<Plage> {
