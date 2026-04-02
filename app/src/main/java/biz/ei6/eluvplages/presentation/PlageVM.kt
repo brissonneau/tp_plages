@@ -34,21 +34,34 @@ class PlageVM (
         backStack.clear()
         backStack.add(tab)
     }
-/*
-    private val _plages = MutableStateFlow<List<Plage>>(Plage.LISTE)
-    val plages: StateFlow<List<Plage>> = _plages
 
-    fun toggleFavorite(id: String) {
-        _plages.value = _plages.value.map {
-            if (it.id == id) {
-                it.copy(isFavorite = !it.isFavorite)
-            } else {
-                it
-            }
-        }
-    }
+    /**
+     * État observable de la liste des plages exposé par le `ViewModel`.
+     *
+     * Cette propriété convertit `repo.plages`, qui est un `Flow<List<Plage>>`,
+     * en `StateFlow<List<Plage>>` grâce à [stateIn].
+     *
+     * `repo.plages` provient du repository, lui-même alimenté par Room :
+     * - Room observe la table `plage`
+     * - toute modification de cette table déclenche l'émission d'une nouvelle liste
+     * - le repository relaie ce flux au `ViewModel`
+     *
+     * Le `Flow` d'origine est un flux froid :
+     * - il ne produit des valeurs que lorsqu'il est collecté
+     * - il ne possède pas forcément de valeur immédiatement disponible
+     *
+     * La conversion en `StateFlow` permet :
+     * - de conserver la dernière valeur émise
+     * - d'accéder à la valeur courante via [StateFlow.value]
+     * - d'exposer un état adapté à l'UI, notamment avec `collectAsState()`
+     *
+     * La stratégie [SharingStarted.WhileSubscribed] avec un délai de 5000 ms signifie que
+     * le flux amont reste collecté tant qu'il existe au moins un observateur. Lorsque
+     * l'observation s'arrête, la collecte est maintenue pendant 5 secondes avant d'être annulée.
+     *
+     * La valeur initiale est une liste vide, en attendant la première émission provenant de Room.
+     */
 
-*/
     val plages  : StateFlow<List<Plage>> =
         repo.plages.stateIn(scope = viewModelScope,
             started = kotlinx.coroutines.flow.SharingStarted.WhileSubscribed(5000),
