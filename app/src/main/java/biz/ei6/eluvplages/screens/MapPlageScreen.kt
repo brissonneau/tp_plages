@@ -64,7 +64,7 @@ fun MapPlageScreen(
 
             // Top bar au-dessus de la map (et donc cliquable)
             TopAppBar(
-                title = { Text("Carte des événements") },
+                title = { Text("Carte des plages") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Retour")
