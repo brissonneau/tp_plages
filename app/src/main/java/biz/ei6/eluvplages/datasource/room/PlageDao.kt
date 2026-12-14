@@ -1,4 +1,4 @@
-package biz.ei6.eluvplages.datasource
+package biz.ei6.eluvplages.datasource.room
 
 import androidx.room.Dao
 import androidx.room.Insert

@@ -1,9 +1,8 @@
-package biz.ei6.eluvplages.datasource
+package biz.ei6.eluvplages.datasource.room
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import biz.ei6.eluvplages.datasource.PlageDao
 import biz.ei6.eluvplages.domain.Plage
 
 @TypeConverters(Converters::class)

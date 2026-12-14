@@ -2,6 +2,7 @@ package biz.ei6.eluvplages
 
 
 import android.os.Bundle
+import android.os.Trace
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -15,7 +16,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            Trace.beginSection("InitializeUI")
             AppStartupEffects()
+            Trace.endSection()
             PlagesTheme (darkTheme = true){
                AppNav3( org.koin.androidx.compose.koinViewModel())
             }

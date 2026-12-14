@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.painterResource
@@ -41,11 +42,25 @@ import biz.ei6.eluvplages.presentation.PlageVM
 import biz.ei6.eluvplages.ui.theme.PlagesTheme
 import coil.compose.AsyncImage
 
-
 @Composable
 fun DetailsPlageScreen(
     vm: PlageVM = viewModel(),
     current: Plage,
+    onBack: () -> Unit = {},
+    onEdit: () -> Unit = {},
+    onMore: () -> Unit = {},
+) {
+    DetailsPlageScreenContent(
+        current = current,
+        onToggleFavorite = { vm.toggleFavorite(it) },
+        onBack = onBack
+    )
+}
+
+@Composable
+fun DetailsPlageScreenContent(
+    current: Plage,
+    onToggleFavorite: (String) -> Unit = {},
     onBack: () -> Unit = {},
     onEdit: () -> Unit = {},
     onMore: () -> Unit = {},
@@ -55,7 +70,7 @@ fun DetailsPlageScreen(
         containerColor = MaterialTheme.colorScheme.background,
         floatingActionButton = {
             ExtendedFloatingActionButton(
-                onClick = { vm.toggleFavorite(current.id) },
+                onClick = { onToggleFavorite },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.surfaceVariant,
                 shape = RoundedCornerShape(16.dp),
@@ -108,7 +123,8 @@ fun DetailsPlageScreen(
                     current.nom,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.testTag("details_title")
                 )
             }
 

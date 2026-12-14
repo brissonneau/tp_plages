@@ -7,7 +7,9 @@ plugins {
     alias(libs.plugins.ksp)
 
 }
-
+ksp {
+    arg("room.schemaLocation", file("schemas/${'$'}{variant.name}").path)
+}
 android {
     namespace = "biz.ei6.eluvplages"
     compileSdk {
@@ -44,6 +46,7 @@ android {
     buildFeatures {
         compose = true
     }
+
 }
 
 dependencies {
@@ -74,6 +77,8 @@ dependencies {
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.espresso.intents)
     ksp(libs.room.compiler)
 
     implementation("org.osmdroid:osmdroid-android:6.1.18")

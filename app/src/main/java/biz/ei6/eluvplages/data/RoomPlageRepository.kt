@@ -1,6 +1,6 @@
 package biz.ei6.eluvplages.data
 
-import biz.ei6.eluvplages.datasource.PlageDao
+import biz.ei6.eluvplages.datasource.room.PlageDao
 import biz.ei6.eluvplages.domain.Plage
 import biz.ei6.eluvplages.presentation.PlageRepository
 import kotlinx.coroutines.flow.Flow

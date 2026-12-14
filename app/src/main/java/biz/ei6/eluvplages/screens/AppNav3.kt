@@ -28,7 +28,7 @@ fun AppNav3(navVM: PlageVM = viewModel()) {
                 ListePlageScreen(
 
                     vm = navVM,
-                    onEventClick = { e -> navVM.push(Screen.PlageDetail(e.id.toString())) },
+                    onEventClick = { e -> navVM.push(Screen.PlageDetail(e.id)) },
                     onFabClick = { navVM.push(Screen.PlageEdit) },
                     onBottomNav = { label ->
                         when (label) {
@@ -42,7 +42,7 @@ fun AppNav3(navVM: PlageVM = viewModel()) {
             }
 
             entry<Screen.PlageDetail> { key ->
-                val event = Plage.LISTE.firstOrNull { it.id.toString() == key.eventId }
+                val event = Plage.LISTE.firstOrNull { it.id == key.eventId }
                     ?: Plage.DEFAULT
 
                 DetailsPlageScreen(

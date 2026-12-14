@@ -70,7 +70,11 @@ fun OsmMapPreview(
 
     // Met à jour la position si latitude/longitude changent
     LaunchedEffect(geoPoint) {
+       // mapView.controller.setCenter(geoPoint)
+
+        marker.position = geoPoint
         mapView.controller.setCenter(geoPoint)
+        mapView.invalidate()
     }
 
     // Lifecycle -> forward onResume/onPause à osmdroid
@@ -85,9 +89,12 @@ fun OsmMapPreview(
         lifecycleOwner.lifecycle.addObserver(obs)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(obs)
-            // Optionnel: mapView.onDetach() si tu veux libérer plus agressivement
+
+            mapView.onPause()
+            mapView.onDetach()
         }
     }
+
 
     Box(
         modifier = modifier

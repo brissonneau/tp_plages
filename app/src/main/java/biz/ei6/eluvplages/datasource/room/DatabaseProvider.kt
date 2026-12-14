@@ -1,4 +1,4 @@
-package biz.ei6.eluvplages.datasource
+package biz.ei6.eluvplages.datasource.room
 
 import android.content.Context
 import androidx.room.Room

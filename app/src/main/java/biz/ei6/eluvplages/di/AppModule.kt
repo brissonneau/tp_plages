@@ -3,8 +3,8 @@ package biz.ei6.eluvplages.di
 
 import biz.ei6.eluvplages.data.RestPlageRepository
 import biz.ei6.eluvplages.data.RoomPlageRepository
-import biz.ei6.eluvplages.datasource.AppDatabase
-import biz.ei6.eluvplages.datasource.DatabaseProvider
+import biz.ei6.eluvplages.datasource.room.AppDatabase
+import biz.ei6.eluvplages.datasource.room.DatabaseProvider
 import biz.ei6.eluvplages.datasource.rest.ApiModule
 import biz.ei6.eluvplages.datasource.rest.PlageApi
 import biz.ei6.eluvplages.presentation.PlageRepository

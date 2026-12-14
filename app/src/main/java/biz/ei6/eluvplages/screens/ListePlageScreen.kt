@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -35,7 +36,6 @@ import biz.ei6.eluvplages.presentation.PlageVM
 import coil.compose.AsyncImage
 
 
-
 @Composable
 fun ListePlageScreen(
     vm: PlageVM = viewModel(),
@@ -43,9 +43,19 @@ fun ListePlageScreen(
     onFabClick: () -> Unit = {},
     onBottomNav: (String) -> Unit = {}
 ) {
-
-    val plages by vm.plages.collectAsState()
-
+    ListePlageScreenContent(
+        plages = vm.plages.collectAsState().value,
+        onEventClick = onEventClick,
+        onFabClick = onFabClick,
+        onBottomNav = onBottomNav)
+}
+@Composable
+fun ListePlageScreenContent(
+    plages: List<Plage>,
+    onEventClick: (Plage) -> Unit = {},
+    onFabClick: () -> Unit = {},
+    onBottomNav: (String) -> Unit = {}
+) {
 
     var bottomSelected by remember { mutableStateOf("Accueil") }
 
@@ -102,6 +112,7 @@ private fun StandardEventCard(
         shape = RoundedCornerShape(14.dp),
         shadowElevation = 1.dp,
         modifier = Modifier.fillMaxWidth()
+            .testTag("plage_item_${event.id}")
     ) {
         Row(
             modifier = Modifier
@@ -160,7 +171,6 @@ private fun StandardEventCard(
                             PlageType.Sable -> "Sable"
                             PlageType.Galets -> "Galets"
                             PlageType.Roche -> "Roche"
-                            else -> "Autre"
                         },
                         color = when (event.type) {
                             PlageType.Sable -> Color(0xFFF59E0B) // amber
